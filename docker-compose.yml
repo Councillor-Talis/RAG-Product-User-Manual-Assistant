@@ -1,0 +1,16 @@
+# 注意：MySQL 使用本机已安装的 MySQL 8.0（localhost:3306, root/123456），不在此编排。
+# 如需改用容器化 MySQL，把本机 MySQL 停掉后在此添加 mysql 服务即可。
+services:
+  # redis-stack 内置 RediSearch 模块，支持向量检索（普通 redis 镜像不支持）
+  redis:
+    image: redis/redis-stack:latest
+    container_name: rag-redis
+    restart: unless-stopped
+    ports:
+      - "6380:6379"   # 宿主机用 6380（6379 已被本地 Redis 占用），容器内仍是 6379
+      - "8001:8001"   # RedisInsight 可视化界面
+    volumes:
+      - rag-redis-data:/data
+
+volumes:
+  rag-redis-data:

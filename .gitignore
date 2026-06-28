@@ -1,0 +1,25 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+app.log
+uploads/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# 包含真实 API Key 的本地配置，禁止提交
+src/main/resources/application.yml
+
+# 前端
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# 临时测试文件
+query.json
+
+# OS
+.DS_Store
+Thumbs.db
